@@ -16,7 +16,7 @@ public class Waiter extends Thread {
 			String order = getOrder();
 			board.addOrder(order);
 		}
-		System.out.printf("💁‍♂️ %-11s 👋 finished duty%n", getName());
+		System.out.printf("💁‍♂️ %-11s 👋 finalizada jornada%n", getName());
 	}
 
 	private void waitClient() {
@@ -26,7 +26,7 @@ public class Waiter extends Thread {
 		} catch (InterruptedException e) {
 			Thread.currentThread().interrupt();
 		}
-		System.out.printf("💁‍♂️ %-11s 🙋 attends a new customer...%n", getName());
+		System.out.printf("💁‍♂️ %-11s 🙋 atiende a un nuevo cliente...%n", getName());
 
 	}
 
@@ -39,7 +39,7 @@ public class Waiter extends Thread {
 		}
 		int pizza = (int) (Math.random() * Pizzeria.PIZZAS.length);
 		String order = Pizzeria.PIZZAS[pizza];
-		System.out.printf("💁‍♂️ %-11s 📝 takes order:%s%n", getName(), order);
+		System.out.printf("💁‍♂️ %-11s 📝 toma orden:%s%n", getName(), order);
 
 		return order;
 	}

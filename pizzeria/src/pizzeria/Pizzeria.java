@@ -13,9 +13,9 @@ public class Pizzeria {
 	public static final String END_OF_DUTY = "🔚";
 
 	// Simulation parameters
-	public static final int TOTAL_CLIENTS = 20;
+	public static final int TOTAL_CLIENTS = 10;
 	public static final int MAX_ORDERS = 10;
-	public static final int WAITERS = 5;
+	public static final int WAITERS = 2;
 	public static final int CHEFS = 3;
 
 	// Timing configuration (milliseconds)
@@ -46,7 +46,7 @@ public class Pizzeria {
 		OrderBoard board = new OrderBoard();
 		List<Thread> workers = new ArrayList<>();
 
-		System.out.println("🍕 Pizzeria open!");
+		System.out.println("🍕 Pizzeria abierta!");
 
 		// TODO: Create and start all chef threads
 		for (int i = 0; i < CHEFS; i++) {
@@ -57,15 +57,17 @@ public class Pizzeria {
 
 		// TODO: Create and start all waiter threads
 		for (int i = 0; i < WAITERS; i++) {
-			Thread waiter = new Waiter("Waiter-" + i, board);
+			Thread waiter = new Waiter("Camarero-" + i, board);
 			workers.add(waiter);
 			waiter.start();
 		}
+		System.out.println("Camareros activos en esta jornada");
 
 		// TODO: Wait for all waiters to finish using join()
 		for (int i = CHEFS; i < workers.size(); i++) {
 			workers.get(i).join();
 		}
+		System.out.println("Chefs activos en esta jornada: " + workers.size());
 
 		// TODO: Send END_OF_DUTY signal to each chef (enqueueOrder)
 		for (int i = 0; i < CHEFS; i++) {
@@ -77,6 +79,6 @@ public class Pizzeria {
 			workers.get(i).join();
 		}
 
-		System.out.println("🍕 All customers served. Pizzeria closed!");
+		System.out.println("🍕 Todos los clientes servidos, pizzeria cerrada");
 	}
 }

@@ -18,11 +18,11 @@ public class Chef extends Thread {
 			prepareDish(order);
 			order = board.takeOrder();
 		}
-		System.out.printf("👨‍🍳 %-11s 👋 finished for today%n", getName());
+		System.out.printf("👨‍🍳 %-11s 👋 acabó por hoy %n", getName());
 	}
 
 	private void prepareDish(String order) {
-		System.out.printf("👨‍🍳 %-11s 🔥 preparing '%s'%n", getName(), order);
+		System.out.printf("👨‍🍳 %-11s 🔥 preparando '%s'%n", getName(), order);
 
 		try {
 			// seleccion entre los tiempos de min y max
@@ -31,7 +31,7 @@ public class Chef extends Thread {
 		} catch (InterruptedException e) {
 			Thread.currentThread().interrupt();
 		}
-		System.out.printf("👨‍🍳 %-11s 🛎️ finished '%s'%n", getName(), order);
+		System.out.printf("👨‍🍳 %-11s 🛎️ terminado '%s'%n", getName(), order);
 
 	}
 
