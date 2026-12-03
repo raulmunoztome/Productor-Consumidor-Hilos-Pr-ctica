@@ -11,8 +11,11 @@ public class Waiter extends Thread {
 
 	@Override
 	public void run() {
-		// TODO Implement the waiter's main loop to wait for clients, take their orders
-		// and put them on the board until we get an END_OF_DUTY advice
+		while (Pizzeria.takeClient()) {
+			waitClient();
+			String order = getOrder();
+			board.addOrder(order);
+		}
 		System.out.printf("💁‍♂️ %-11s 👋 finished duty%n", getName());
 	}
 

@@ -11,8 +11,13 @@ public class Chef extends Thread {
 
 	@Override
 	public void run() {
-		// TODO Implement the chef's main loop to take orders from the board and prepare
-		// them until we get an END_OF_DUTY advice
+
+		String order = board.takeOrder();
+
+		while (!order.equals(Pizzeria.END_OF_DUTY)) {
+			prepareDish(order);
+			order = board.takeOrder();
+		}
 		System.out.printf("👨‍🍳 %-11s 👋 finished for today%n", getName());
 	}
 
@@ -20,6 +25,7 @@ public class Chef extends Thread {
 		System.out.printf("👨‍🍳 %-11s 🔥 preparing '%s'%n", getName(), order);
 
 		try {
+			// seleccion entre los tiempos de min y max
 			int t = randomTime(Pizzeria.PREPARE_TIME_MIN, Pizzeria.PREPARE_TIME_MAX);
 			sleep(t);
 		} catch (InterruptedException e) {

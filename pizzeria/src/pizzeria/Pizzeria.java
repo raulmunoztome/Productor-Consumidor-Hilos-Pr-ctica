@@ -1,3 +1,4 @@
+
 package pizzeria;
 
 import java.util.ArrayList;
@@ -13,7 +14,7 @@ public class Pizzeria {
 
 	// Simulation parameters
 	public static final int TOTAL_CLIENTS = 20;
-	public static final int MAX_ORDERS = 5;
+	public static final int MAX_ORDERS = 10;
 	public static final int WAITERS = 5;
 	public static final int CHEFS = 3;
 
@@ -30,10 +31,15 @@ public class Pizzeria {
 
 	// TODO take in advice that this method is accessed by multiple waiters
 	// concurrently
-	public static boolean takeClient() {
+	public static synchronized boolean takeClient() {
 		// TODO decrease the number of remaining clients. When there are no more
 		// clients, return false
-		return remainingClients > 0;
+		if (remainingClients > 0) {
+			remainingClients--;
+			return true;
+		}
+
+		return false;
 	}
 
 	public static void main(String[] args) throws InterruptedException {
@@ -43,14 +49,33 @@ public class Pizzeria {
 		System.out.println("🍕 Pizzeria open!");
 
 		// TODO: Create and start all chef threads
+		for (int i = 0; i < CHEFS; i++) {
+			Thread chef = new Chef("Chef-" + i, board);
+			workers.add(chef);
+			chef.start();
+		}
 
 		// TODO: Create and start all waiter threads
+		for (int i = 0; i < WAITERS; i++) {
+			Thread waiter = new Waiter("Waiter-" + i, board);
+			workers.add(waiter);
+			waiter.start();
+		}
 
 		// TODO: Wait for all waiters to finish using join()
+		for (int i = CHEFS; i < workers.size(); i++) {
+			workers.get(i).join();
+		}
 
 		// TODO: Send END_OF_DUTY signal to each chef (enqueueOrder)
+		for (int i = 0; i < CHEFS; i++) {
+			board.addOrder(END_OF_DUTY);
+		}
 
 		// TODO: Wait for all chefs to finish using join()
+		for (int i = 0; i < CHEFS; i++) {
+			workers.get(i).join();
+		}
 
 		System.out.println("🍕 All customers served. Pizzeria closed!");
 	}
